@@ -12,7 +12,9 @@ SITE = "Syun"
 TAGLINE = "We provide professional Internet solution for you to smile."
 # 404 ページ用のサイトの置き場所。独自ドメインやユーザサイトなら "/"、
 # https://<user>.github.io/<repo>/ で公開するなら "/<repo>/" にする。
-BASE = "/syun-web/"
+BASE = "/"
+# GitHub Pages の独自ドメイン(docs/CNAME に書き出す)
+DOMAIN = "syun.com"
 
 # (出力パス, src/pages のファイル, タイトル, 親の出力パス)
 PAGES = [
@@ -75,6 +77,7 @@ def main():
         write(os.path.join(OUT, path, "index.html"), page)
     notfound = '<p>お探しのページは見つかりませんでした。</p>\n<p><a href="{{root}}">トップページへ</a></p>\n'
     write(os.path.join(OUT, "404.html"), render(template, "404", "ページが見つかりません", None, notfound, BASE))
+    write(os.path.join(OUT, "CNAME"), DOMAIN + "\n")
     # Jekyll の処理を止めて、docs/ をそのまま配信させる
     write(os.path.join(OUT, ".nojekyll"), "")
     print("built %d pages -> %s" % (len(PAGES) + 1, OUT))
