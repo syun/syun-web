@@ -1,0 +1,36 @@
+<div class="slider" id="slider">
+  <img class="on" src="{{root}}assets/img/hero1.jpg" alt="">
+  <img src="{{root}}assets/img/hero2.jpg" alt="">
+  <img src="{{root}}assets/img/hero3.jpg" alt="">
+  <img src="{{root}}assets/img/hero4.jpg" alt="">
+  <button type="button" class="prev" aria-label="前へ">&lsaquo;</button>
+  <button type="button" class="next" aria-label="次へ">&rsaquo;</button>
+</div>
+<script>
+// 旧 WordPress の ?page_id=N 形式の URL を新しいパスへ転送する
+(function () {
+  var map = {24: 'development/', 199: 'development/search-engine/', 202: 'development/affiliate-shop/',
+    208: 'development/heatmap/', 265: 'development/epg-datacast/', 274: 'development/vista-gadget/',
+    286: 'development/race-info/', 403: 'aws/', 28: 'recruit/', 30: 'contact/', 362: 'privacy/'};
+  var m = /[?&]page_id=(\d+)/.exec(location.search);
+  if (m && map[m[1]]) location.replace(map[m[1]]);
+})();
+// スライダー
+(function () {
+  var box = document.getElementById('slider');
+  var imgs = box.querySelectorAll('img');
+  var i = 0, timer;
+  function show(n) {
+    imgs[i].className = '';
+    i = (n + imgs.length) % imgs.length;
+    imgs[i].className = 'on';
+  }
+  function auto() {
+    clearInterval(timer);
+    timer = setInterval(function () { show(i + 1); }, 5000);
+  }
+  box.querySelector('.prev').onclick = function () { show(i - 1); auto(); };
+  box.querySelector('.next').onclick = function () { show(i + 1); auto(); };
+  auto();
+})();
+</script>
